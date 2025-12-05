@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Coffee Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Player Info -->
+<div id="player-info" class="player-info">
+  Level: <span id="player-level">1</span> | EXP: <span id="player-exp">0</span>
+  <div class="exp-bar-container"><div id="exp-bar" class="exp-bar"></div></div>
+</div>
+
+<!-- Recipe Button -->
+<button id="recipe-btn" onclick="toggleRecipe()" class="recipe-btn">Recipe Book</button>
+
+<!-- Recipe Modal -->
+<div id="recipe-modal" class="recipe-modal">
+  <div class="recipe-content">
+    <span class="close" onclick="toggleRecipe()">&times;</span>
+    <h2>Drink Recipes</h2>
+    <ul></ul>
+  </div>
+</div>
+
+<!-- Start Page -->
+<section id="start-page" class="page active">
+  <h1>Cozy Cafe Simulator</h1>
+  <p>Take orders, grind, brew, add toppings, and serve coffee to your customers!</p>
+  <button onclick="showPage('tutorial-page')">Start Game</button>
+</section>
+
+<!-- Tutorial Page -->
+<section id="tutorial-page" class="page">
+  <h2>Tutorial</h2>
+  <ul>
+    <li>Game gives a random order.</li>
+    <li>Select the correct cup.</li>
+    <li>Grind coffee (80%-100% is accurate).</li>
+    <li>Brew coffee (80%-100% is accurate).</li>
+    <li>Add correct toppings based on the order.</li>
+    <li>Serve coffee to earn EXP and level up.</li>
+  </ul>
+  <button onclick="takeOrder()">Next</button>
+  <button onclick="showPage('start-page')">Main Menu</button>
+</section>
+
+<!-- Take Order Page -->
+<section id="take-order-page" class="page">
+  <h2>New Order</h2>
+  <p id="current-order-text">Order: </p>
+  <button onclick="showPage('select-cup-page')">Select Cup</button>
+  <button onclick="showPage('start-page')">Main Menu</button>
+</section>
+
+<!-- Select Cup Page -->
+<section id="select-cup-page" class="page">
+  <h2>Select Cup</h2>
+  <div class="flex-wrap" id="cup-options"></div>
+  <button onclick="startGrindingStation()">Next</button>
+  <button onclick="showPage('start-page')">Main Menu</button>
+</section>
+
+<!-- Grinding Station -->
+<section id="grind-page" class="page">
+  <h2>Grinding Station</h2>
+  <div class="cup-container" id="grind-cup">
+    <div class="cup-fill" id="grind-cup-fill"></div>
+    <div class="steam-layer" id="grind-steam"></div>
+  </div>
+  <div class="progress-container">
+    <div id="grind-progress" class="progress-bar"></div>
+  </div>
+  <div>
+    <button onclick="startGrind()">Grind</button>
+    <button onclick="stopGrind()">Stop</button>
+    <button onclick="resetGrind()">Reset</button>
+    <button onclick="goToBrew()">Next</button>
+  </div>
+  <button onclick="showPage('start-page')">Main Menu</button>
+</section>
+
+<!-- Brewing Station -->
+<section id="brew-page" class="page">
+  <h2>Brewing Station</h2>
+  <div class="cup-container" id="brew-cup">
+    <div class="cup-fill" id="brew-cup-fill"></div>
+    <div class="steam-layer" id="brew-steam"></div>
+  </div>
+  <div class="progress-container">
+    <div id="brew-progress" class="progress-bar"></div>
+  </div>
+  <div>
+    <button onclick="startBrew()">Brew</button>
+    <button onclick="stopBrew()">Stop</button>
+    <button onclick="resetBrew()">Reset</button>
+    <button onclick="goToAddons()">Next</button>
+  </div>
+  <button onclick="showPage('start-page')">Main Menu</button>
+</section>
+
+<!-- Add-Ons Station -->
+<section id="addons-page" class="page">
+  <h2>Add-Ons</h2>
+  <div class="cup-container" id="addons-cup">
+    <div class="cup-fill" id="addons-cup-fill"></div>
+    <div id="toppings-layer"></div>
+    <div class="steam-layer" id="addons-steam"></div>
+  </div>
+  <div class="flex-wrap" id="addons-options"></div>
+  <div>
+    <button onclick="serveOrder()">Serve</button>
+    <button onclick="resetToppings()">Reset Toppings</button>
+  </div>
+  <button onclick="showPage('start-page')">Main Menu</button>
+</section>
+
+<!-- Serve Page -->
+<section id="serve-page" class="page">
+  <h2>Order Result</h2>
+  <p id="serve-message"></p>
+  <button onclick="takeOrder()">Take Next Order</button>
+  <button onclick="showPage('start-page')">Main Menu</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
